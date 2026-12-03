@@ -33,7 +33,7 @@ def step_block(st):
 def build():
     how_picture()
     S = [Paragraph(f"{NAME}: build manual", H1), Paragraph(f"{MODEL}.  The complete version of the booklet in the bag: every step, what you should see, what to do if you don't, and why the part is made that way.", SM)]
-    S += [Paragraph("What is in the bag", H2), table([["Part", "What it does"]] + [[nm, what] for _, nm, what in PARTS] + [["lens", "bends the light into a sharp picture"], ["spare green winder", "the green winder is the part meant to give way first if a winder is forced"], ["spare shutter", "its rocker stands above the camera: a hard knock from the front or the back can snap it off"]], [W * 0.25, W * 0.75])]
+    S += [Paragraph("What is in the bag", H2), table([["Part", "What it does"]] + [[nm, what] for _, nm, what in PARTS] + [["lens", "bends the light into a sharp picture"]], [W * 0.25, W * 0.75])]
     S += [Paragraph("How it works", H2), Table([[pic("how", W * 0.52, 66 * mm), [p("Seen from above, cut through the middle:"), p("<b>1.</b> Light comes in through the lens at the front."), p("<b>2.</b> A hole in the wheel behind it sets how much light: small, middle or large."),
            p("<b>3.</b> The shutter covers the hole. When you press its rocker, a window in it passes the hole: for that instant light reaches the film."), p("<b>4.</b> The film lies on a curve around the lens, so the whole picture is sharp."),
            p("<b>5.</b> The film starts wound on the red winder. After each picture the green winder winds that piece back into the film's own shell."), p("<b>6.</b> The film turns the blue frame wheel; the arrow on its dial goes round once per picture.")]]], colWidths=[W * 0.54, W * 0.46])]

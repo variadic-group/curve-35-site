@@ -425,7 +425,7 @@
     var S = PROD["starter-kit"] || {}, sp = S.price_usd != null ? money(S.price_usd) : "";
     var heroAlt = "The CURVE 35 camera: a black body, an orange front plate with a round lens, a red winder and a green winder on top";
     // what is in the starter kit, from its canon contents (offers.yaml): short, one line each
-    var kitList = ["Every piece of the camera, plus 2 spares", "A pinhole ring and disc", "The printed build guide", "A roll of colour film (" + factSay("kit_film_pictures", "24") + " pictures), with developing and scans"];
+    var kitList = ["Every piece of the camera", "A pinhole ring and disc", "The printed build guide", "A roll of colour film (" + factSay("kit_film_pictures", "24") + " pictures), with developing and scans"];
     var dots = [factSay("f_small", "f/16"), factSay("f_middle", "f/11"), factSay("f_large", "f/9.5")];
     return '<div class="home">' +
       // HERO
@@ -622,7 +622,6 @@
     ];
     var k = steps.filter(function (s) { return done[s.id]; }).length;
     var inv = PARTS.map(function (p) { return '<li><span class="inv-pic">' + img(partImg(p.key), "", ' width="520" height="390"') + '</span><span class="inv-n">1&times;</span><span class="inv-name">' + esc(p.name) + "</span></li>"; }).join("") +
-      '<li><span class="inv-pic">' + img("media/img/part_blade.webp", "", ' width="520" height="390"') + '</span><span class="inv-n">2&times;</span><span class="inv-name">Spares: shutter, green winder</span></li>' +
       '<li><span class="inv-pic">' + img("media/img/part_pinring.webp", "", ' width="520" height="390"') + '</span><span class="inv-n">1&times;</span><span class="inv-name">Pinhole ring and disc</span></li>' +
       '<li><span class="inv-pic">' + img(PIC.booklet, "", ' width="520" height="390"') + '</span><span class="inv-n">1&times;</span><span class="inv-name">Build guide</span></li>';
     return '<div class="start">' +
@@ -659,7 +658,7 @@
       '<p class="lead">Eight printed, one lens. <a href="#parts-table" data-go="ptable">See them all in one table</a>.</p></div>' +
       '<ol class="pts full" role="list">' + PARTS.map(function (p, i) { return partCard(p, true, i + 1, PARTS.length); }).join("") + BONUS.map(function (p) { return partCard(p, true, 0); }).join("") + "</ol>" +
       moreParts() + partsTable() + '<div class="parts-after">' +
-      '<div class="duo"><section class="duo-card t-sun" aria-labelledby="lo-h"><h2 id="lo-h">Lost one? Broke one?</h2><p>Get a spares pack, or print a new one from the files.</p><p class="path-links"><a class="btn main small" href="#spares">Spares and extras</a><a class="btn small" href="#files">The files</a></p></section>' +
+      '<div class="duo"><section class="duo-card t-sun" aria-labelledby="lo-h"><h2 id="lo-h">Lost one? Broke one?</h2><p>Get the small parts bag, or print a new one from the files.</p><p class="path-links"><a class="btn main small" href="#spares">Spares and extras</a><a class="btn small" href="#files">The files</a></p></section>' +
       '<section class="duo-card t-tang" aria-labelledby="co-h"><h2 id="co-h">Want new colours?</h2><p>The colour pack swaps the front plate and both winders. Or print your own.</p><p class="path-links"><a class="btn main small" href="#spares">Colour pack</a><a class="btn small" href="#builds">Remix ideas</a></p></section></div></div></div>';
   };
   pages.parts.title = "The parts";
@@ -1093,7 +1092,7 @@
     var ch = C.checked || { rows: [] };
     var rows = ch.rows.map(function (r) { return "<tr><td>" + fmt(r.q) + "</td><td>" + fmt(r.how) + "</td><td>" + fmt(r.result) + "</td></tr>"; }).join("");
     var S = FILES.source || {};
-    return '<div class="wrap files-page"><div class="pagehead"><h1>Print it yourself. Free.</h1><p class="lead">Eight parts, no supports, any ordinary printer. Add one lens and you have the camera. <a href="#open-files">What you can do with the files</a>.</p>' +
+    return '<div class="wrap files-page"><div class="pagehead"><h1>Print it yourself. Free.</h1><p class="lead">Eight parts, no supports, any ordinary printer. Add one lens and you have the camera: the <a href="#store" data-focus="p-print-your-own-kit">print-your-own kit</a> has it, with the pinhole ring and disc and the printed guide. <a href="#open-files">What you can do with the files</a>.</p>' +
       '<dl class="bns"><div class="bn-y"><dt>9.4 h</dt><dd>of printing</dd></div><div class="bn-b"><dt>' + esc(FILES.grams || 118) + ' g</dt><dd>of plastic</dd></div><div class="bn-g"><dt>0</dt><dd>supports</dd></div><div class="bn-o"><dt>0.2 mm</dt><dd>layers</dd></div></dl>' +
       '<p class="dlstate note" id="dlstate" role="status">Checking whether this view can save files.</p></div>' +
       '<ol class="files">' + FILES.parts.map(fileRow).join("") +
@@ -1258,15 +1257,15 @@
     ["developing-code", null, packSvg(0, 1), "Developing and scans for one roll, by email"]];
   var PART_X = [["pinhole-discs", "media/img/part_pinring.webp", null, "The pinhole experiment: lens out, disc and ring in. One set comes in every kit.", "h2", 1],
     ["swap-pack", "media/img/part_front.webp", null, "A front plate and two winders in new colours", "b5", 4],
-    ["spares-pack", "media/img/part_blade.webp", null, "A shutter and a green winder", "b5", 5],
+    ["spares-pack", "media/img/part_blade.webp", null, "The five small parts: shutter, aperture wheel, spool, green winder, frame wheel. The same bag as in the kit.", "b5", 5],
     ["lenses-three", PIC.lens, null, "Three lenses in a bag", "b10", 2],
     ["sticker-sheet", null, SVG_STK, "A name label, which-dot stickers and shapes in the kit's colours", "p1", 4]];
   pages.store = function () {
-    var S = PROD["starter-kit"], K = PROD["camera-kit"], SHOWN = { "starter-kit": 1, "camera-kit": 1, "the-files": 1 };
+    var S = PROD["starter-kit"], K = PROD["camera-kit"], Y = PROD["print-your-own-kit"], SHOWN = { "starter-kit": 1, "camera-kit": 1, "print-your-own-kit": 1, "the-files": 1 };
     FILM_X.concat(PART_X).forEach(function (e) { if (PROD[e[0]]) SHOWN[e[0]] = 1; });
     var faq = [
       ["Is it hard to build?", "No. Ten steps, no tools. Each step has a short film and a check. The firmest push is about 5 newtons: one thumb."],
-      ["Do I need a 3D printer?", "No. The kits come printed. Have a printer? The files are free."],
+      ["Do I need a 3D printer?", "No. The kits come printed. Have a printer? The files are free, and the print-your-own kit has the lens, the pinhole ring and disc and the printed guide."],
       ["Where does the film get developed?", "The starter kit includes developing and scans for one roll, sent by email. Any lab that develops 35 mm film can do it too."],
       ["What age is it for?", "14 and up. Younger builders can build it with an adult."],
       ["Can I use it in a class?", "Yes. Every lesson comes in six short units, with a plan and slides, free. Class sets of 8, 16 or 24 kits: see Programs, or email " + MAIL.schools + " for a quote."]
@@ -1282,10 +1281,12 @@
       (S ? '<section class="kstar" id="p-starter-kit" tabindex="-1" aria-labelledby="ks-h"><div class="ks-pic"><div class="frame">' + img(PIC.plan_parts, "Everything in the starter kit laid out: black body, grey back, orange front plate, purple shutter, yellow wheel, red spool, green winder, blue frame wheel, lens, pinhole ring and disc, and a roll of film", ' width="1200" height="900"') + "</div>" +
         '<span class="ks-stk">' + stk("Real film", "o") + "</span></div>" +
         '<div class="ks-t"><h2 id="ks-h">The starter kit</h2><p class="pc-sub">The camera, a roll of film and the developing. Everything for your first roll.</p>' +
-        '<ul class="ks-in">' + box(PIC.hero, null, "9 pieces to build", "+ 2 spares") + box(PIC.cassette, null, "1 roll of colour film", "ISO 400, 24 pictures") + box(null, SVG_SCAN, "Developing and scans", "for that roll, by email") + box("media/img/part_pinring.webp", null, "Pinhole set", "ring and disc, for lesson 1") + "</ul>" +
+        '<ul class="ks-in">' + box(PIC.hero, null, "9 pieces to build", "no tools, no glue") + box(PIC.cassette, null, "1 roll of colour film", "ISO 400, 24 pictures") + box(null, SVG_SCAN, "Developing and scans", "for that roll, by email") + box("media/img/part_pinring.webp", null, "Pinhole set", "ring and disc, for lesson 1") + "</ul>" +
         '<p class="kc-buy"><span class="pc-price tnum">' + price(S) + "</span>" + addBtn(S, "main big") + "</p></div></section>" : "") +
       (K ? '<section class="kcam" id="p-camera-kit" tabindex="-1" aria-labelledby="kc-h"><div class="kcam-pic">' + img(PIC.hero_back, "The camera from the back", ' width="1000" height="750"') + '</div><div class="kcam-t"><h2 id="kc-h">Camera kit</h2><p>Got film? The same camera, pinhole set and guide, without the roll and the developing.</p></div>' +
-        '<p class="kc-buy"><span class="pc-price tnum">' + price(K) + "</span>" + addBtn(K, "main") + "</p></section>" : "") + "</div></section>" +
+        '<p class="kc-buy"><span class="pc-price tnum">' + price(K) + "</span>" + addBtn(K, "main") + "</p></section>" : "") +
+      (Y ? '<section class="kcam" id="p-print-your-own-kit" tabindex="-1" aria-labelledby="ky-h"><div class="kcam-pic">' + img(PIC.lens, "The lens", ' width="520" height="390"') + '</div><div class="kcam-t"><h2 id="ky-h">Print-your-own kit</h2><p>Have a printer? The lens, the pinhole set and the printed guide. You print the other eight pieces from <a href="#files">the free files</a>.</p></div>' +
+        '<p class="kc-buy"><span class="pc-price tnum">' + price(Y) + "</span>" + addBtn(Y, "main") + "</p></section>" : "") + "</div></section>" +
       '<div class="wrap"><section class="extras" id="p-extras" tabindex="-1" aria-labelledby="ex-h"><h2 id="ex-h">Film and developing</h2><ul class="srows">' + FILM_X.map(xrow2).join("") + "</ul>" +
       '<h2 class="ex2">Spares and extras</h2><ul class="srows">' + PART_X.map(xrow2).join("") + "</ul></section>" +
       priceList(SHOWN) +

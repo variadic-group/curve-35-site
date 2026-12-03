@@ -233,6 +233,7 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "spares-pack",
     "single-part",
     "class-pack",
     "class-set-cameras",
@@ -277,6 +278,7 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "spares-pack",
     "swap-pack",
     "single-part",
     "class-pack",
@@ -369,6 +371,7 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "spares-pack",
     "single-part",
     "class-pack",
     "class-set-cameras",
@@ -410,6 +413,8 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "print-your-own-kit",
+    "lens-bag",
     "lenses-three",
     "class-pack",
     "class-set-cameras",
@@ -447,6 +452,8 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "print-your-own-kit",
+    "lens-bag",
     "the-files"
    ],
    "terms": [
@@ -475,6 +482,8 @@
    "offers": [
     "starter-kit",
     "camera-kit",
+    "print-your-own-kit",
+    "lens-bag",
     "pinhole-discs"
    ],
    "terms": [
@@ -3744,6 +3753,30 @@
    "home": "store"
   },
   {
+   "id": "print-your-own-kit",
+   "name": "Print-your-own kit",
+   "price": "$9",
+   "group": "kits",
+   "parts": [
+    "lens",
+    "pinring",
+    "pindisc"
+   ],
+   "lessons": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08",
+    "l09"
+   ],
+   "programs": [],
+   "home": "store"
+  },
+  {
    "id": "film-and-developing",
    "name": "Film and developing",
    "price": "$24",
@@ -3849,16 +3882,36 @@
   },
   {
    "id": "spares-pack",
-   "name": "Spares pack",
+   "name": "Small parts bag",
    "price": "$5",
    "group": "parts",
    "parts": [
     "blade",
-    "knob"
+    "wheel",
+    "spool",
+    "knob",
+    "roller"
    ],
    "lessons": [
     "l05",
     "l06"
+   ],
+   "programs": [],
+   "home": "store"
+  },
+  {
+   "id": "lens-bag",
+   "name": "Lens bag",
+   "price": "Ask by email",
+   "group": "parts",
+   "parts": [
+    "lens",
+    "pinring",
+    "pindisc"
+   ],
+   "lessons": [
+    "l01",
+    "l02"
    ],
    "programs": [],
    "home": "store"
@@ -4158,7 +4211,8 @@
    "for": "Anyone with a printer: makers, libraries, makerspaces, schools that print their own.",
    "what": "Every print file (8 parts, about 9.4 hours of printing), the OpenSCAD source, the gauges, the guides, the 9 lessons and 4 maker lessons, and the films. Add one lens and you have the camera.",
    "products": [
-    "the-files"
+    "the-files",
+    "print-your-own-kit"
    ],
    "programs": [],
    "route": "files",
@@ -4173,6 +4227,7 @@
    "products": [
     "starter-kit",
     "camera-kit",
+    "print-your-own-kit",
     "film-and-developing",
     "three-rolls-three-codes",
     "film-roll",
@@ -4182,6 +4237,7 @@
     "proof-sheet",
     "black-and-white-pack",
     "spares-pack",
+    "lens-bag",
     "lenses-three",
     "near-ring",
     "pinhole-discs",

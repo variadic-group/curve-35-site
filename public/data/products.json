@@ -4,7 +4,7 @@
   {
    "key": "kits",
    "title": "Kits",
-   "blurb": "Same camera in both. The starter kit adds a roll of film and the developing."
+   "blurb": "The same camera in each. The starter kit adds a roll of film and the developing; the print-your-own kit is what a printer cannot make."
   },
   {
    "key": "film",
@@ -34,7 +34,7 @@
    "name": "Starter kit",
    "for": "Everything for a first roll.",
    "contents": [
-    "The camera kit: 9 pieces, 2 spares, the pinhole ring and disc, the printed build guide, the card",
+    "The camera kit: 9 pieces, the pinhole ring and disc, the printed build guide, the card",
     "1 roll of colour film: ISO 400, 24 pictures",
     "1 code for developing and scanning that roll"
    ],
@@ -65,7 +65,6 @@
    "for": "People who already have film.",
    "contents": [
     "The 9 pieces: body, back, front plate, shutter, aperture wheel, spool, green winder, frame wheel, lens",
-    "2 spares: a shutter and a green winder",
     "For the pinhole experiment: the pinhole ring and a pinhole disc (thin metal, laser-drilled 0.25 mm hole)",
     "The printed build guide, 16 small pages",
     "The card"
@@ -89,6 +88,33 @@
    ],
    "img": "media/img/hero_back.webp",
    "img_what": "The camera, back"
+  },
+  {
+   "id": "print-your-own-kit",
+   "group": "kits",
+   "name": "Print-your-own kit",
+   "for": "People with a 3D printer.",
+   "contents": [
+    "The lens bag: the lens, the pinhole ring and a pinhole disc",
+    "The printed build guide, 16 small pages"
+   ],
+   "price_usd": 9,
+   "price_text": "$9",
+   "basket": true,
+   "note": "You print the other eight pieces from the free files.",
+   "payment_link": "",
+   "guide": "b1",
+   "lessons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "id": "film-and-developing",
@@ -242,11 +268,14 @@
   {
    "id": "spares-pack",
    "group": "parts",
-   "name": "Spares pack",
+   "name": "Small parts bag",
    "for": "",
    "contents": [
     "1 shutter",
-    "1 green winder"
+    "1 aperture wheel",
+    "1 spool",
+    "1 green winder",
+    "1 frame wheel"
    ],
    "price_usd": 5,
    "price_text": "$5",
@@ -257,6 +286,27 @@
    "lessons": [
     5,
     6
+   ]
+  },
+  {
+   "id": "lens-bag",
+   "group": "parts",
+   "name": "Lens bag",
+   "for": "",
+   "contents": [
+    "1 lens",
+    "1 pinhole ring",
+    "1 pinhole disc"
+   ],
+   "price_usd": null,
+   "price_text": "Ask by email",
+   "basket": false,
+   "note": "The same bag as in the kit.",
+   "payment_link": "",
+   "guide": "b10",
+   "lessons": [
+    1,
+    2
    ]
   },
   {

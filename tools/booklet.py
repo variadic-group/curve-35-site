@@ -152,8 +152,8 @@ def build():
         x0 = M + (i % 5) * cw; y0 = H - M - 40 - (i // 5 + 1) * chh; fit(c, trim(THUMB[k], 8), x0 + 6, y0 + 24, cw - 12, chh - 34)
         if k in NUM: badge(c, x0 + 15, y0 + 13, NUM[k])
         c.setFillColor(INK); c.setFont("LSB", 10); c.drawString(x0 + 27, y0 + 9.5, "1x"); c.setFillColor(GREY); c.setFont("LS", 9); c.drawString(x0 + 44, y0 + 9.5, nm)
-    x0 = M + 4 * cw; y0 = H - M - 40 - 2 * chh; c.setFillColor(INK); c.setFont("LSB", 10); c.drawString(x0 + 12, y0 + 66, "Spares"); c.setFillColor(GREY); c.setFont("LS", 9)      # the empty fifth cell of the second row
-    for i, tx in enumerate(("1x green winder", "1x shutter")): c.drawString(x0 + 12, y0 + 50 - 13 * i, tx)
+    x0 = M + 4 * cw; y0 = H - M - 40 - 2 * chh; c.setFillColor(INK); c.setFont("LSB", 10); c.drawString(x0 + 12, y0 + 66, "Pinhole set"); c.setFillColor(GREY); c.setFont("LS", 9)      # the empty fifth cell of the second row
+    for i, tx in enumerate(("in the lens bag",)): c.drawString(x0 + 12, y0 + 50 - 13 * i, tx)
     fit(c, trim("p_pinring", 6), x0 + 4, y0 + 4, 20, 22); fit(c, trim("p_pindisc", 6), x0 + 22, y0 + 4, 16, 22); c.setFillColor(INK); c.setFont("LSB", 8.6); c.drawString(x0 + 40, y0 + 18, "pinhole ring + disc"); c.setFillColor(GREY); c.setFont("LS", 7.6); c.drawString(x0 + 40, y0 + 8, "for the pinhole"); c.drawString(x0 + 40, y0 - 1, "experiment: page 15")
     c.setStrokeColor(BOXL); c.setLineWidth(0.8); c.setFillColor(BOX); c.roundRect(M, M + 2, W - 2 * M, 44, 8, fill=1, stroke=1); fit(c, trim("cassette", 6), M + 8, M + 5, 40, 38)
     c.setFillColor(INK); c.setFont("LSB", 11); c.drawString(M + 56, M + 27, "Film: any 35 mm film.  A roll is in the starter kit."); c.setFillColor(GREY); c.setFont("LS", 9.5); c.drawString(M + 56, M + 13, "The dot chart in this guide is for ISO 400 film.")
