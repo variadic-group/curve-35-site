@@ -615,7 +615,7 @@
     var steps = [
       { id: "build", n: 1, tone: "sun", title: "Build it", time: "One afternoon", pic: PIC.b3c, alt: "The front plate sliding down onto the camera until it clicks",
         text: "10 steps. Each has a short film and a check. Looks like the picture? Go on.", links: [["#build-b1", "Start at BUILD 1"], ["#parts", "Meet the parts"]] },
-      { id: "roll", n: 2, tone: "tang", title: "Shoot your first roll", time: "24 pictures", pic: PIC.s3, alt: "A finger pressing the shutter rocker on top of the camera",
+      { id: "roll", n: 2, tone: "tang", title: "Shoot your first roll", time: "36 pictures", pic: PIC.s3, alt: "A finger pressing the shutter rocker on top of the camera",
         text: "Load the film in the shade. Then for every picture: pick a dot, aim, press, wind.", links: [["#build-f1", "Load the film"], ["#build-p1", "Which dot?"]] },
       { id: "lesson1", n: 3, tone: "sky", title: "Open lesson 1", time: L1 && L1.duration_s ? minutes(L1.duration_s) : "", pic: PIC.h_hero, alt: "The camera with the pinhole disc and ring in the lens pocket",
         text: "How can a hole make a picture? Then try the pinhole experiment: lens out, disc and ring in.", links: [["#lesson-1", "Lesson 1"], ["#build-h1", "The pinhole experiment"]] }
@@ -1253,7 +1253,7 @@
   // the extras, as small coloured cards: picture, name, what is inside, where it is used (the build step and the lesson), price, one button
   var FILM_X = [["film-and-developing", null, packSvg(1, 1), "A roll of colour film and developing for it"],
     ["three-rolls-three-codes", null, packSvg(3, 3), "Three rolls, three developings"],
-    ["film-roll", null, packSvg(1, 0), "One roll of colour film, ISO 400, 24 pictures"],
+    ["film-roll", null, packSvg(1, 0), "One roll of colour film, ISO 400, 36 pictures"],
     ["developing-code", null, packSvg(0, 1), "Developing and scans for one roll, by email"]];
   var PART_X = [["pinhole-discs", "media/img/part_pinring.webp", null, "The pinhole experiment: lens out, disc and ring in. One set comes in every kit.", "h2", 1],
     ["swap-pack", "media/img/part_front.webp", null, "A front plate and two winders in new colours", "b5", 4],
@@ -1281,7 +1281,7 @@
       (S ? '<section class="kstar" id="p-starter-kit" tabindex="-1" aria-labelledby="ks-h"><div class="ks-pic"><div class="frame">' + img(PIC.plan_parts, "Everything in the starter kit laid out: black body, grey back, orange front plate, purple shutter, yellow wheel, red spool, green winder, blue frame wheel, lens, pinhole ring and disc, and a roll of film", ' width="1200" height="900"') + "</div>" +
         '<span class="ks-stk">' + stk("Real film", "o") + "</span></div>" +
         '<div class="ks-t"><h2 id="ks-h">The starter kit</h2><p class="pc-sub">The camera, a roll of film and the developing. Everything for your first roll.</p>' +
-        '<ul class="ks-in">' + box(PIC.hero, null, "9 pieces to build", "no tools, no glue") + box(PIC.cassette, null, "1 roll of colour film", "ISO 400, 24 pictures") + box(null, SVG_SCAN, "Developing and scans", "for that roll, by email") + box("media/img/part_pinring.webp", null, "Pinhole set", "ring and disc, for lesson 1") + "</ul>" +
+        '<ul class="ks-in">' + box(PIC.hero, null, "9 pieces to build", "no tools, no glue") + box(PIC.cassette, null, "1 roll of colour film", "ISO 400, 36 pictures") + box(null, SVG_SCAN, "Developing and scans", "for that roll, by email") + box("media/img/part_pinring.webp", null, "Pinhole set", "ring and disc, for lesson 1") + "</ul>" +
         '<p class="kc-buy"><span class="pc-price tnum">' + price(S) + "</span>" + addBtn(S, "main big") + "</p></div></section>" : "") +
       (K ? '<section class="kcam" id="p-camera-kit" tabindex="-1" aria-labelledby="kc-h"><div class="kcam-pic">' + img(PIC.hero_back, "The camera from the back", ' width="1000" height="750"') + '</div><div class="kcam-t"><h2 id="kc-h">Camera kit</h2><p>Got film? The same camera, pinhole set and guide, without the roll and the developing.</p></div>' +
         '<p class="kc-buy"><span class="pc-price tnum">' + price(K) + "</span>" + addBtn(K, "main") + "</p></section>" : "") +

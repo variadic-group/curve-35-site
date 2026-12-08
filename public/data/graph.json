@@ -2377,8 +2377,8 @@
   },
   {
    "id": "kit_film_pictures",
-   "say": "24",
-   "sentence": "The roll in the starter kit takes 24 pictures.",
+   "say": "36",
+   "sentence": "The roll in the starter kit takes 36 pictures.",
    "checks": [],
    "lessons": [
     "l03"

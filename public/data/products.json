@@ -35,7 +35,7 @@
    "for": "Everything for a first roll.",
    "contents": [
     "The camera kit: 9 pieces, the pinhole ring and disc, the printed build guide, the card",
-    "1 roll of colour film: ISO 400, 24 pictures",
+    "1 roll of colour film: ISO 400, 36 pictures",
     "1 code for developing and scanning that roll"
    ],
    "price_usd": 49,
@@ -122,7 +122,7 @@
    "name": "Film and developing",
    "for": "One more roll, start to finish.",
    "contents": [
-    "1 roll of colour film: ISO 400, 24 pictures",
+    "1 roll of colour film: ISO 400, 36 pictures",
     "1 developing code"
    ],
    "price_usd": 24,
@@ -142,7 +142,7 @@
    "name": "Three rolls and three codes",
    "for": "",
    "contents": [
-    "3 rolls of colour film: ISO 400, 24 pictures",
+    "3 rolls of colour film: ISO 400, 36 pictures",
     "3 developing codes"
    ],
    "price_usd": 66,
@@ -162,7 +162,7 @@
    "name": "Film, one roll",
    "for": "",
    "contents": [
-    "1 roll of colour film: ISO 400, 24 pictures"
+    "1 roll of colour film: ISO 400, 36 pictures"
    ],
    "price_usd": 10,
    "price_text": "$10",
