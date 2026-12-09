@@ -3698,7 +3698,7 @@
   {
    "id": "camera-kit",
    "name": "Camera kit",
-   "price": "$35",
+   "price": "$39",
    "group": "kits",
    "parts": [
     "body",
@@ -3757,7 +3757,7 @@
   {
    "id": "film-roll",
    "name": "Film, one roll",
-   "price": "$10",
+   "price": "$12",
    "group": "film",
    "parts": [
     "film"
