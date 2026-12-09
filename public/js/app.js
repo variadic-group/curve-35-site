@@ -156,8 +156,8 @@
     var q = mailto(MAIL.schools, "CURVE 35 wholesale quote", "Hello,\n\nWe'd like a wholesale quote.\n\nWho we are (shop, school, makerspace):\nHow many kits:\nWhen:\nShip to (city and country):\n\nAnything else:\n");
     return '<ul class="ways" aria-label="Three ways in">' +
       (free ? card("w-free", "Print it free", "Every file, the source and the lessons. Open, under " + '<a href="#open-files">' + esc("CC BY-NC-SA") + "</a>. Add one lens.", '<a class="btn small" href="#files">Get the files</a>') : "") +
-      (kit ? card("w-kit", "Buy the kit", "Skip the printing and the hunt for parts. Printed, checked, posted, with film if you like.", here === "store" ? '<a class="btn small main" href="#offer-starter-kit" data-go="p-starter-kit">See the kits</a><a class="btn small" href="#spares" data-go="p-extras">Add-ons</a>' : '<a class="btn small main" href="#store">See the kits</a>') : "") +
-      (whole ? card("w-whole", "Wholesale and programs", "Shops, schools and makerspaces: class packs, cases for shops and four ready-made programs, by quote.", here === "programs" ? '<a class="btn small main" href="#wholesale" data-go="wholesale">Wholesale terms</a><a class="btn small" href="' + esc(q) + '">Email for a quote</a>' : '<a class="btn small" href="#programs">Programs</a><a class="btn small" href="' + esc(q) + '">Email for a quote</a>') : "") + "</ul>";
+      (kit ? card("w-kit", "Buy the kit", "Skip the printing and the hunt for parts. Printed, checked and posted, with a roll of film.", here === "store" ? '<a class="btn small main" href="#offer-starter-kit" data-go="p-starter-kit">See the kits</a><a class="btn small" href="#spares" data-go="p-extras">Add-ons</a>' : '<a class="btn small main" href="#store">See the kits</a>') : "") +
+      (whole ? card("w-whole", "Wholesale and programs", "Shops, schools and makerspaces: class packs, the camera kit in cases for shops and four ready-made programs, by quote.", here === "programs" ? '<a class="btn small main" href="#wholesale" data-go="wholesale">Wholesale terms</a><a class="btn small" href="' + esc(q) + '">Email for a quote</a>' : '<a class="btn small" href="#programs">Programs</a><a class="btn small" href="' + esc(q) + '">Email for a quote</a>') : "") + "</ul>";
   }
 
 
@@ -911,10 +911,14 @@
       '<dl class="wh-terms"><div><dt>Who</dt><dd>Shops, schools, homeschool groups, camps, libraries, makerspaces</dd></div><div><dt>Minimums</dt><dd>Class packs: 10 kits. Shops: one case of six</dd></div><div><dt>Lead time</dt><dd>Ask us</dd></div>' +
       "<div><dt>Contact</dt><dd>" + mailLink(MAIL.schools) + (MAIL.hello && MAIL.hello !== MAIL.schools ? " (shops: " + mailLink(MAIL.hello) + ")" : "") + "</dd></div></dl>" +
       '<p class="path-links"><a class="btn main" href="' + esc(q) + '">Email for a wholesale quote</a></p>' +
-      (cls.length ? '<div class="tablewrap" tabindex="0" role="region" aria-label="For a class"><table class="wh-sets"><caption>For a class</caption><thead><tr><th scope="col">Set</th><th scope="col">What is in it</th><th scope="col">Price</th><th scope="col">Programs</th></tr></thead><tbody>' + cls.map(function (o) {
+      sets("For a class", cls, true) + sets("For shops", GR.offers.filter(function (o) { return o.group === "shops"; }), false) + "</section>";
+    function sets(cap, list, progs) {
+      if (!list.length) return "";
+      return '<div class="tablewrap" tabindex="0" role="region" aria-label="' + cap + '"><table class="wh-sets"><caption>' + cap + '</caption><thead><tr><th scope="col">Set</th><th scope="col">What is in it</th><th scope="col">Price</th>' + (progs ? '<th scope="col">Programs</th>' : "") + "</tr></thead><tbody>" + list.map(function (o) {
         var p = PROD[o.id] || {};
-        return '<tr id="p-' + o.id + '" tabindex="-1"><th scope="row">' + esc(o.name) + "</th><td>" + esc((p.contents || []).join("; ")) + '</td><td class="tnum">' + esc(o.price || "") + "</td><td>" + (xchips("program", o.programs) || '<span class="quiet">&ndash;</span>') + "</td></tr>";
-      }).join("") + "</tbody></table></div>" : "") + "</section>";
+        return '<tr id="p-' + o.id + '" tabindex="-1"><th scope="row">' + esc(o.name) + "</th><td>" + esc((p.contents || []).join("; ")) + '</td><td class="tnum">' + esc(o.price || "") + "</td>" + (progs ? "<td>" + (xchips("program", o.programs) || '<span class="quiet">&ndash;</span>') + "</td>" : "") + "</tr>";
+      }).join("") + "</tbody></table></div>";
+    }
   }
   // ---- the rest of the shop, in one list: everything the cards above do not show (each one a target for links to it)
   function priceList(shown) {
@@ -960,8 +964,8 @@
       "Hello,\n\nWe'd like a quote for the " + g.name.toLowerCase() + " program.\n\nWho it's for (school, group or family):\nNumber of students:\nKits wanted:\nDates:\nShip to (city and state):\n\nAnything else:\n");
   }
   pages.programs = function () {
-    var S = PROD["starter-kit"], K = PROD["camera-kit"];
-    var kitPrice = (S ? "Starter kit " + price(S) : "") + (S && K ? " &middot; " : "") + (K ? "Camera kit " + price(K) : "");
+    var S = PROD["starter-kit"];
+    var kitPrice = S ? "Starter kit " + price(S) : "";
     return '<div class="programs"><section class="pg-plate" aria-labelledby="pg-h1"><div class="wrap"><div class="pagehead"><h1 id="pg-h1">Teach it at home, in a class, in a week or a weekend.</h1>' +
       '<p class="lead">Four ready-made plans for 14 and up. Each one: who it is for, what is included, the schedule.</p>' + waysStrip("programs") +
       '<p class="pg-free"><strong>Included free:</strong> ' + esc(C.programs_free) + '.</p></div></div></section>' +
@@ -1029,18 +1033,13 @@
       ["Ask for developing and scans.", "Scans are your pictures as files, sent by email or as a link. Ask for the negatives back too, if you want them: they are the originals."],
       ["Post it.", "By post, the lab tells you how to pay and where to send the roll. Put the roll in the padded envelope from your kit, add the lab's slip or your order number, and seal it. Shot more than one roll? Send them together."]
     ];
-    var rows = FILM_X.map(function (e) {
-      var p = PROD[e[0]]; if (!p) return "";
-      return '<li class="srow"><span class="sr-pic" aria-hidden="true">' + e[2] + '</span><span class="sr-t"><strong>' + esc(p.name) + "</strong><span>" + esc(e[3]) + '</span></span><span class="sr-buy"><span class="tnum">' + price(p) + "</span>" + addBtn(p, "small", "Add") + "</span></li>";
-    }).join("");
     return '<div class="page"><p class="kicker"><a href="#start">Start here</a></p><h1>Develop your roll</h1><p class="lead">A finished roll has to be developed before you can see your pictures. Any lab that develops 35 mm colour film can do it.</p>' +
       '<ol class="dev-steps">' + steps.map(function (x) { return "<li><strong>" + esc(x[0]) + "</strong> " + x[1] + "</li>"; }).join("") + "</ol>" +
       "<h2>Do you develop film?</h2><p>Not yet. For now your roll goes to a lab of your choice. If that changes, this page will say so.</p>" +
-      (rows ? '<h2>Your next roll</h2><ul class="srows">' + rows + '</ul><p class="note">' + esc((P.posting || {}).text || "") + "</p>" : "") +
+      "<h2>Your next roll</h2><p>Any 35 mm colour film will do, from a camera shop or wherever you buy film. ISO 400 suits the camera's dot chart. To post it when it is finished, any small padded envelope does the job.</p>" +
       '<p class="after-line">Pictures came back blank, dark or streaked? <a href="#help">Help</a> has the usual causes.</p></div>';
   };
   pages.develop.title = "Develop your roll";
-  pages.develop.after = addButtons;
   // ---- thanks: where Stripe sends a paid order back to (worker/checkout.js: success_url).  The basket is emptied on the way in (see below).
   pages.thanks = function () {
     return '<div class="page"><h1>Thank you.</h1><p class="lead">Your order is in.</p>' +
@@ -1255,19 +1254,9 @@
 
   // ---- store: three price cards, a short list of extras, one last call
   var SVG_STK = '<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="6" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#17140F" stroke-width="2"/><circle cx="16" cy="13" r="5" fill="#FFD23F" stroke="#17140F" stroke-width="1.5"/><rect x="25" y="9" width="12" height="8" rx="2" fill="#5AA9FF" stroke="#17140F" stroke-width="1.5"/><path d="M11 27l5-7 5 7z" fill="#5BD17A" stroke="#17140F" stroke-width="1.5"/><rect x="25" y="21" width="12" height="7" rx="3.5" fill="#FF8A3D" stroke="#17140F" stroke-width="1.5"/></svg>';
-  // a roll of film, drawn as many times as the pack holds
-  var ROLL_G = '<g><rect x="3" y="7" width="22" height="30" rx="4" fill="#E0A419" stroke="#17140F" stroke-width="2"/><rect x="3" y="14" width="22" height="16" fill="#FFD23F" stroke="#17140F" stroke-width="2"/><rect x="9" y="2" width="10" height="6" rx="1.5" fill="#3A3632" stroke="#17140F" stroke-width="2"/><path d="M25 18h9v9h-9" fill="#C9A06B" stroke="#17140F" stroke-width="2"/><text x="14" y="25.5" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" fill="#17140F">400</text></g>';
-  function packSvg(rolls) {      // a pack of several: a little stack, each one a step up and to the right
-    var parts = [], x = 0, top = rolls > 1 ? 8 : 0;
-    function put(g, n, step) { var grp = []; for (var i = 0; i < n; i++) grp.push('<g transform="translate(' + (x + i * step) + "," + (top - i * 4) + ')">' + g + "</g>"); parts = parts.concat(grp.reverse()); x += (n - 1) * step; }
-    if (rolls) { put(ROLL_G, rolls, 12); x += 40; }
-    return '<svg class="pack" viewBox="-2 -2 ' + (x + 2) + " " + (46 + top) + '" aria-hidden="true">' + parts.join("") + "</svg>";
-  }
   function thumb(src, svg) { return '<span class="th" aria-hidden="true">' + (svg || img(src, "", ' width="96" height="72"')) + "</span>"; }
   function inside(rows) { return '<ul class="pc-list">' + rows.map(function (r) { return "<li>" + thumb(r[0], r[1]) + "<span>" + esc(r[2]) + "</span></li>"; }).join("") + "</ul>"; }
   // the extras, as small coloured cards: picture, name, what is inside, where it is used (the build step and the lesson), price, one button
-  var FILM_X = [["film-roll", null, packSvg(1), "One roll of colour film, ISO 400, 36 pictures, and an envelope for posting it to a lab"],
-    ["film-three", null, packSvg(3), "Three rolls, and one envelope that holds all three"]];
   var SVG_ENV = '<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="4" y="6" width="40" height="24" rx="3" fill="#F2D9A6" stroke="#17140F" stroke-width="2"/><path d="M5 8l19 12L43 8" fill="none" stroke="#17140F" stroke-width="2" stroke-linejoin="round"/><rect x="29" y="20" width="10" height="6" rx="1" fill="#fff" stroke="#17140F" stroke-width="1.5"/></svg>';
   var PART_X = [["pinhole-discs", "media/img/part_pinring.webp", null, "The pinhole experiment: lens out, disc and ring in. One set comes in every kit.", "h2", 1],
     ["swap-pack", "media/img/part_front.webp", null, "A front plate and two winders in new colours", "b5", 4],
@@ -1275,12 +1264,13 @@
     ["lenses-three", PIC.lens, null, "Three lenses in a bag", "b10", 2],
     ["sticker-sheet", null, SVG_STK, "A name label, which-dot stickers and shapes in the kit's colours", "p1", 4]];
   pages.store = function () {
-    var S = PROD["starter-kit"], K = PROD["camera-kit"], Y = PROD["print-your-own-kit"], SHOWN = { "starter-kit": 1, "camera-kit": 1, "print-your-own-kit": 1, "the-files": 1 };
-    FILM_X.concat(PART_X).forEach(function (e) { if (PROD[e[0]]) SHOWN[e[0]] = 1; });
+    var S = PROD["starter-kit"], Y = PROD["print-your-own-kit"], SHOWN = { "starter-kit": 1, "print-your-own-kit": 1, "the-files": 1 };
+    PART_X.forEach(function (e) { if (PROD[e[0]]) SHOWN[e[0]] = 1; });
     var faq = [
       ["Is it hard to build?", "No. Ten steps, no tools. Each step has a short film and a check. The firmest push is about 5 newtons: one thumb."],
       ["Do I need a 3D printer?", "No. The kits come printed. Have a printer? The files are free, and the print-your-own kit has the lens, the pinhole ring and disc and the printed guide."],
       ["Where does the film get developed?", "At any lab that develops 35 mm colour film: a camera shop, or a lab that takes film by post. Every kit has a padded envelope for posting the roll, and Develop your roll says what to ask for. We do not develop film ourselves yet."],
+      ["I have film already. Can I buy the camera without it?", "Not here: the starter kit is the camera and a roll of film. The camera takes any 35 mm film, so your own roll can be the second."],
       ["What does posting cost?", (P.posting || {}).text || ""],
       ["What age is it for?", "14 and up. Younger builders can build it with an adult."],
       ["Can I use it in a class?", "Yes. Every lesson comes in six short units, with a plan and slides, free. Class packs from 10 kits, each with a roll of film: see Programs, or email " + MAIL.schools + " for a quote."]
@@ -1298,12 +1288,10 @@
         '<div class="ks-t"><h2 id="ks-h">The starter kit</h2><p class="pc-sub">The camera and a roll of film. Build it, load it, go outside.</p>' +
         '<ul class="ks-in">' + box(PIC.hero, null, "9 pieces to build", "no tools, no glue") + box(PIC.cassette, null, "1 roll of colour film", "ISO 400, 36 pictures") + box(null, SVG_ENV, "A padded envelope", "for posting the finished roll to a lab") + box("media/img/part_pinring.webp", null, "Pinhole set", "ring and disc, for lesson 1") + "</ul>" +
         '<p class="kc-buy"><span class="pc-price tnum">' + price(S) + "</span>" + addBtn(S, "main big") + "</p></div></section>" : "") +
-      (K ? '<section class="kcam" id="p-camera-kit" tabindex="-1" aria-labelledby="kc-h"><div class="kcam-pic">' + img(PIC.hero_back, "The camera from the back", ' width="1000" height="750"') + '</div><div class="kcam-t"><h2 id="kc-h">Camera kit</h2><p>Got film? The same camera, pinhole set, guide and envelope, without the roll. It takes any 35 mm film.</p></div>' +
-        '<p class="kc-buy"><span class="pc-price tnum">' + price(K) + "</span>" + addBtn(K, "main") + "</p></section>" : "") +
       (Y ? '<section class="kcam" id="p-print-your-own-kit" tabindex="-1" aria-labelledby="ky-h"><div class="kcam-pic">' + img(PIC.lens, "The lens", ' width="520" height="390"') + '</div><div class="kcam-t"><h2 id="ky-h">Print-your-own kit</h2><p>Have a printer? The lens, the pinhole set and the printed guide. You print the other eight pieces from <a href="#files">the free files</a>. Posted free in the US.</p></div>' +
         '<p class="kc-buy"><span class="pc-price tnum">' + price(Y) + "</span>" + addBtn(Y, "main") + "</p></section>" : "") + "</div></section>" +
-      '<div class="wrap"><section class="extras" id="p-extras" tabindex="-1" aria-labelledby="ex-h"><h2 id="ex-h">Film</h2><ul class="srows">' + FILM_X.map(xrow2).join("") + '</ul><p class="note">Finished a roll? <a href="#develop">Develop your roll</a> says where to send it and what to ask for.</p>' +
-      '<h2 class="ex2">Spares and extras</h2><ul class="srows">' + PART_X.map(xrow2).join("") + "</ul></section>" +
+      '<div class="wrap"><section class="extras" id="p-extras" tabindex="-1" aria-labelledby="ex-h"><h2 id="ex-h">Spares and extras</h2><ul class="srows">' + PART_X.map(xrow2).join("") + "</ul>" +
+      '<p class="note">More film? The camera takes any 35 mm film; ISO 400 suits its dot chart. Finished a roll? <a href="#develop">Develop your roll</a> says where to send it and what to ask for.</p></section>' +
       priceList(SHOWN) +
       '<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2>' + faq.map(function (q) { return "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>"; }).join("") + "</section>" +
       '<ul class="store-more"><li><a href="#files">Have a printer? The files are free &rarr;</a></li><li><a href="#programs">Classes and shops: programs and wholesale &rarr;</a></li></ul>' +

@@ -4,12 +4,7 @@
   {
    "key": "kits",
    "title": "Kits",
-   "blurb": "The same camera in each. The starter kit adds a roll of film; the print-your-own kit is what a printer cannot make."
-  },
-  {
-   "key": "film",
-   "title": "Film",
-   "blurb": "The next roll. Every roll comes with an envelope for posting it to a lab."
+   "blurb": "The starter kit is the camera and a roll of film; the print-your-own kit is what a printer cannot make."
   },
   {
    "key": "parts",
@@ -20,6 +15,11 @@
    "key": "class",
    "title": "For a class",
    "blurb": "A kit and a roll of film for each student, from 10 students, in one box."
+  },
+  {
+   "key": "shops",
+   "title": "For shops",
+   "blurb": "The camera kit, without film, in the pack that hangs on a peg. Cases of six."
   },
   {
    "key": "free",
@@ -41,8 +41,8 @@
     "The camera kit: 9 pieces, the pinhole ring and disc, the printed build guide, an envelope for your finished roll, the card",
     "1 roll of colour film: ISO 400, 36 pictures"
    ],
-   "price_usd": 49,
-   "price_text": "$49",
+   "price_usd": 55,
+   "price_text": "$55",
    "basket": true,
    "note": "Developing is not included. Any lab that develops 35 mm colour film can do it.",
    "payment_link": "",
@@ -63,9 +63,9 @@
   },
   {
    "id": "camera-kit",
-   "group": "kits",
+   "group": "shops",
    "name": "Camera kit",
-   "for": "People who already have film.",
+   "for": "Shops. The same camera, without film.",
    "contents": [
     "The 9 pieces: body, back, front plate, shutter, aperture wheel, spool, green winder, frame wheel, lens",
     "For the pinhole experiment: the pinhole ring and a pinhole disc (thin metal, laser-drilled 0.25 mm hole)",
@@ -74,9 +74,9 @@
     "The card"
    ],
    "price_usd": 40,
-   "price_text": "$40",
-   "basket": true,
-   "note": "Takes any 35 mm film. No film in the bag.",
+   "price_text": "Suggested shelf price $40; cases of six, by quote",
+   "basket": false,
+   "note": "For shops, not sold on this site. Takes any 35 mm film. No film in the bag.",
    "payment_link": "",
    "guide": "b1",
    "lessons": [
@@ -120,45 +120,6 @@
     7,
     8,
     9
-   ]
-  },
-  {
-   "id": "film-roll",
-   "group": "film",
-   "name": "Film, one roll",
-   "for": "",
-   "contents": [
-    "1 roll of colour film: ISO 400, 36 pictures",
-    "A padded envelope for posting it to a lab when it is finished"
-   ],
-   "price_usd": 10,
-   "price_text": "$10",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "f1",
-   "lessons": [
-    3
-   ]
-  },
-  {
-   "id": "film-three",
-   "group": "film",
-   "name": "Film, three rolls",
-   "for": "",
-   "contents": [
-    "3 rolls of colour film: ISO 400, 36 pictures",
-    "One padded envelope that holds all three"
-   ],
-   "price_usd": 29,
-   "price_text": "$29",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "f1",
-   "lessons": [
-    3,
-    8
    ]
   },
   {
@@ -342,7 +303,7 @@
     "A camera for the teacher, free, with 25 kits or more"
    ],
    "price_usd": null,
-   "price_text": "$35 a student, from 10 students",
+   "price_text": "$40 a student, from 10 students",
    "basket": false,
    "note": "By card, or by a school's purchase order.",
    "payment_link": "",

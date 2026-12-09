@@ -729,7 +729,6 @@ mark { background: #FFE0C7; color: inherit; }
 .kcard .pc-price { font-size: 2.6rem; }
 .extras { margin: 80px 0 0; }
 .extras .lead { margin-bottom: 22px; }
-.ex2 { margin: 56px 0 22px; }
 .xgrid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .xcard { margin: 0; display: flex; flex-direction: column; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px 16px; }
 .xc-pic { display: flex; align-items: center; justify-content: center; height: 108px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; margin-bottom: 12px; padding: 8px; }
@@ -1618,7 +1617,6 @@ tr.here, li.here { outline-offset: 2px; }
 .kcam .pc-price { font: 900 2rem/1 var(--display); }
 .store .extras { margin-top: 56px; }
 .store .extras h2 { margin: 0 0 14px; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
-.store .extras .ex2 { margin-top: 40px; }
 .srows { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
 .srow { margin: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1.5px solid var(--rule); scroll-margin-top: 24px; }
 .sr-pic { width: 72px; height: 54px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }

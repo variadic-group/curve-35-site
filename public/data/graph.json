@@ -501,8 +501,6 @@
     "motion"
    ],
    "offers": [
-    "film-roll",
-    "film-three",
     "class-pack"
    ],
    "terms": [
@@ -3662,7 +3660,7 @@
   {
    "id": "starter-kit",
    "name": "Starter kit",
-   "price": "$49",
+   "price": "$55",
    "group": "kits",
    "parts": [
     "body",
@@ -3698,8 +3696,8 @@
   {
    "id": "camera-kit",
    "name": "Camera kit",
-   "price": "$40",
-   "group": "kits",
+   "price": "Suggested shelf price $40; cases of six, by quote",
+   "group": "shops",
    "parts": [
     "body",
     "back",
@@ -3724,11 +3722,8 @@
     "l08",
     "l09"
    ],
-   "programs": [
-    "summer",
-    "workshop"
-   ],
-   "home": "store"
+   "programs": [],
+   "home": "programs"
   },
   {
    "id": "print-your-own-kit",
@@ -3750,35 +3745,6 @@
     "l07",
     "l08",
     "l09"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "film-roll",
-   "name": "Film, one roll",
-   "price": "$10",
-   "group": "film",
-   "parts": [
-    "film"
-   ],
-   "lessons": [
-    "l03"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "film-three",
-   "name": "Film, three rolls",
-   "price": "$29",
-   "group": "film",
-   "parts": [
-    "film"
-   ],
-   "lessons": [
-    "l03",
-    "l08"
    ],
    "programs": [],
    "home": "store"
@@ -3923,7 +3889,7 @@
   {
    "id": "class-pack",
    "name": "Class pack",
-   "price": "$35 a student, from 10 students",
+   "price": "$40 a student, from 10 students",
    "group": "class",
    "parts": [
     "body",
@@ -3948,7 +3914,10 @@
     "l08",
     "l09"
    ],
-   "programs": [],
+   "programs": [
+    "summer",
+    "workshop"
+   ],
    "home": "programs"
   },
   {
@@ -4035,7 +4004,7 @@
    "name": "Summer program",
    "offers": [
     "starter-kit",
-    "camera-kit"
+    "class-pack"
    ]
   },
   {
@@ -4043,7 +4012,7 @@
    "name": "Weekend maker workshop",
    "offers": [
     "starter-kit",
-    "camera-kit",
+    "class-pack",
     "the-files",
     "lenses-three"
    ]
@@ -4067,14 +4036,11 @@
   {
    "id": "kit-direct",
    "title": "Kit direct",
-   "for": "People who would rather not pay with time: the kit and film, posted to you.",
-   "what": "The camera kit (9 pieces, no tools, no glue, a printed build guide for its 10 build steps) or the starter kit, which adds a roll of film, and the add-ons that click in. Orders by email for now; we reply within one business day with a payment link.",
+   "for": "People who would rather not pay with time: the camera and a roll of film, posted to you.",
+   "what": "The starter kit: the camera (9 pieces, no tools, no glue, a printed build guide for its 10 build steps) and a roll of film, and the add-ons that click in. Orders by email for now; we reply within one business day with a payment link.",
    "products": [
     "starter-kit",
-    "camera-kit",
     "print-your-own-kit",
-    "film-roll",
-    "film-three",
     "spares-pack",
     "lens-bag",
     "lenses-three",
@@ -4094,11 +4060,12 @@
    "id": "wholesale",
    "title": "Wholesale and programs",
    "for": "Shops, schools, homeschool groups, camps, libraries and makerspaces.",
-   "what": "Class packs from 10 kits, cases of six for shops, and four ready-made programs. By quote.",
+   "what": "Class packs from 10 kits, the camera kit in cases of six for shops, and four ready-made programs. By quote.",
    "products": [
     "class-pack",
     "class-set-cameras",
-    "class-set-print-it-yourself"
+    "class-set-print-it-yourself",
+    "camera-kit"
    ],
    "programs": [
     "homeschool",
