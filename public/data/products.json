@@ -73,8 +73,8 @@
     "A padded envelope for posting your finished roll to a lab",
     "The card"
    ],
-   "price_usd": 39,
-   "price_text": "$39",
+   "price_usd": 40,
+   "price_text": "$40",
    "basket": true,
    "note": "Takes any 35 mm film. No film in the bag.",
    "payment_link": "",
@@ -131,8 +131,8 @@
     "1 roll of colour film: ISO 400, 36 pictures",
     "A padded envelope for posting it to a lab when it is finished"
    ],
-   "price_usd": 12,
-   "price_text": "$12",
+   "price_usd": 10,
+   "price_text": "$10",
    "basket": true,
    "note": "",
    "payment_link": "",
