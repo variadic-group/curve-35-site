@@ -40,8 +40,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -90,8 +88,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -141,8 +137,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -189,8 +183,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -237,8 +229,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -283,8 +273,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -331,8 +319,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -375,8 +361,6 @@
     "single-part",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself",
     "the-files"
    ],
@@ -418,8 +402,6 @@
     "lenses-three",
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself"
    ],
    "terms": [
@@ -519,13 +501,9 @@
     "motion"
    ],
    "offers": [
-    "film-and-developing",
-    "three-rolls-three-codes",
     "film-roll",
-    "black-and-white-pack",
-    "class-pack",
-    "class-set-black-and-white",
-    "class-set-colour"
+    "film-three",
+    "class-pack"
    ],
    "terms": [
     "film-speed",
@@ -1695,12 +1673,12 @@
    "sec": "FILM OUT",
    "n": 2,
    "title": "Take the film out",
-   "do": "Open the back. Lift the film out with its winder, and take the winder off. Send it off with your developing card, or take it to any photo lab.",
+   "do": "Open the back. Lift the film out with its winder, and take the winder off. Post it to a lab in a padded envelope (there is one in the kit; curve35.com/develop says how), or take it to any photo lab.",
    "check": "The film's tip is inside the shell, or just peeping out.",
    "mistake": null,
    "fix": null,
    "why": "Any lab that develops 35 mm film can do it.",
-   "narration": "Open the back. Lift the film out with its winder, and take the winder off. The film's tip is inside the shell, or just peeping out. Send the film off with your developing card, or take it to any photo lab: any lab that develops 35 millimetre film can do it. Ask for scans, and keep the negatives. They are the originals.",
+   "narration": "Open the back. Lift the film out with its winder, and take the winder off. The film's tip is inside the shell, or just peeping out. Post the film to a lab in a padded envelope, there is one in the kit, or take it to any photo lab: any lab that develops 35 millimetre film can do it. Ask for scans, and keep the negatives. They are the originals.",
    "parts": [],
    "lesson": "l03",
    "short": "o2",
@@ -1711,7 +1689,7 @@
    },
    "img": "media/img/step_o2.webp",
    "clip": "media/clips/o2.mp4",
-   "dur": 18.82,
+   "dur": 24.41,
    "terms": [
     "film-shell",
     "negative",
@@ -3720,7 +3698,7 @@
   {
    "id": "camera-kit",
    "name": "Camera kit",
-   "price": "$29",
+   "price": "$35",
    "group": "kits",
    "parts": [
     "body",
@@ -3755,7 +3733,7 @@
   {
    "id": "print-your-own-kit",
    "name": "Print-your-own kit",
-   "price": "$9",
+   "price": "$15",
    "group": "kits",
    "parts": [
     "lens",
@@ -3777,36 +3755,6 @@
    "home": "store"
   },
   {
-   "id": "film-and-developing",
-   "name": "Film and developing",
-   "price": "$24",
-   "group": "film",
-   "parts": [
-    "film"
-   ],
-   "lessons": [
-    "l03",
-    "l08"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "three-rolls-three-codes",
-   "name": "Three rolls and three codes",
-   "price": "$66",
-   "group": "film",
-   "parts": [
-    "film"
-   ],
-   "lessons": [
-    "l03",
-    "l08"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
    "id": "film-roll",
    "name": "Film, one roll",
    "price": "$10",
@@ -3821,61 +3769,16 @@
    "home": "store"
   },
   {
-   "id": "developing-code",
-   "name": "Developing code",
-   "price": "$15",
-   "group": "film",
-   "parts": [],
-   "lessons": [
-    "l03"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "negatives-back",
-   "name": "Negatives back",
-   "price": "$5",
-   "group": "film",
-   "parts": [],
-   "lessons": [
-    "l03"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "small-prints",
-   "name": "A set of small prints",
-   "price": "$7",
-   "group": "film",
-   "parts": [],
-   "lessons": [
-    "l08"
-   ],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "proof-sheet",
-   "name": "The proof sheet",
-   "price": "$9",
-   "group": "film",
-   "parts": [],
-   "lessons": [],
-   "programs": [],
-   "home": "store"
-  },
-  {
-   "id": "black-and-white-pack",
-   "name": "Black-and-white pack",
-   "price": "Ask by email",
+   "id": "film-three",
+   "name": "Film, three rolls",
+   "price": "$29",
    "group": "film",
    "parts": [
     "film"
    ],
    "lessons": [
-    "l03"
+    "l03",
+    "l08"
    ],
    "programs": [],
    "home": "store"
@@ -4020,7 +3923,7 @@
   {
    "id": "class-pack",
    "name": "Class pack",
-   "price": "$690 ($23 a student)",
+   "price": "$35 a student, from 10 students",
    "group": "class",
    "parts": [
     "body",
@@ -4045,15 +3948,13 @@
     "l08",
     "l09"
    ],
-   "programs": [
-    "classroom"
-   ],
+   "programs": [],
    "home": "programs"
   },
   {
    "id": "class-set-cameras",
    "name": "Class set: cameras only",
-   "price": "$540 ($18 a student)",
+   "price": "By quote",
    "group": "class",
    "parts": [
     "body",
@@ -4067,55 +3968,7 @@
     "lens"
    ],
    "lessons": [],
-   "programs": [
-    "classroom"
-   ],
-   "home": "programs"
-  },
-  {
-   "id": "class-set-black-and-white",
-   "name": "Class set with black-and-white film",
-   "price": "$780 ($26 a student)",
-   "group": "class",
-   "parts": [
-    "body",
-    "back",
-    "front",
-    "blade",
-    "wheel",
-    "spool",
-    "knob",
-    "roller",
-    "lens",
-    "film"
-   ],
-   "lessons": [],
-   "programs": [
-    "classroom"
-   ],
-   "home": "programs"
-  },
-  {
-   "id": "class-set-colour",
-   "name": "Class set with colour film and developing",
-   "price": "$1,170 ($39 a student)",
-   "group": "class",
-   "parts": [
-    "body",
-    "back",
-    "front",
-    "blade",
-    "wheel",
-    "spool",
-    "knob",
-    "roller",
-    "lens",
-    "film"
-   ],
-   "lessons": [],
-   "programs": [
-    "classroom"
-   ],
+   "programs": [],
    "home": "programs"
   },
   {
@@ -4135,9 +3988,7 @@
     "lens"
    ],
    "lessons": [],
-   "programs": [
-    "classroom"
-   ],
+   "programs": [],
    "home": "programs"
   },
   {
@@ -4177,13 +4028,7 @@
   {
    "id": "classroom",
    "name": "Classroom elective",
-   "offers": [
-    "class-pack",
-    "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
-    "class-set-print-it-yourself"
-   ]
+   "offers": []
   },
   {
    "id": "summer",
@@ -4209,7 +4054,7 @@
    "id": "print-free",
    "title": "Print it free",
    "for": "Anyone with a printer: makers, libraries, makerspaces, schools that print their own.",
-   "what": "Every print file (8 parts, about 9.4 hours of printing), the OpenSCAD source, the gauges, the guides, the 9 lessons and 4 maker lessons, and the films. Add one lens and you have the camera.",
+   "what": "Every print file (8 parts, about 9.4 hours of printing), the OpenSCAD source, the gauges, the guides (the build guide prints as 16 small pages), the 9 lessons and 4 maker lessons, and the films. Add one lens and you have the camera.",
    "products": [
     "the-files",
     "print-your-own-kit"
@@ -4222,20 +4067,14 @@
   {
    "id": "kit-direct",
    "title": "Kit direct",
-   "for": "People who would rather not pay with time: the kit, film and developing, posted to you.",
-   "what": "The camera kit (9 pieces, no tools, no glue, a 16-page build guide for its 10 build steps) or the starter kit, and the add-ons that click in. Orders by email for now; we reply within one business day with a payment link.",
+   "for": "People who would rather not pay with time: the kit and film, posted to you.",
+   "what": "The camera kit (9 pieces, no tools, no glue, a printed build guide for its 10 build steps) or the starter kit, which adds a roll of film, and the add-ons that click in. Orders by email for now; we reply within one business day with a payment link.",
    "products": [
     "starter-kit",
     "camera-kit",
     "print-your-own-kit",
-    "film-and-developing",
-    "three-rolls-three-codes",
     "film-roll",
-    "developing-code",
-    "negatives-back",
-    "small-prints",
-    "proof-sheet",
-    "black-and-white-pack",
+    "film-three",
     "spares-pack",
     "lens-bag",
     "lenses-three",
@@ -4255,12 +4094,10 @@
    "id": "wholesale",
    "title": "Wholesale and programs",
    "for": "Shops, schools, homeschool groups, camps, libraries and makerspaces.",
-   "what": "Class sets of 8, 16 or 24 kits, case packs for shops, and four ready-made programs. By quote.",
+   "what": "Class packs from 10 kits, cases of six for shops, and four ready-made programs. By quote.",
    "products": [
     "class-pack",
     "class-set-cameras",
-    "class-set-black-and-white",
-    "class-set-colour",
     "class-set-print-it-yourself"
    ],
    "programs": [

@@ -4,12 +4,12 @@
   {
    "key": "kits",
    "title": "Kits",
-   "blurb": "The same camera in each. The starter kit adds a roll of film and the developing; the print-your-own kit is what a printer cannot make."
+   "blurb": "The same camera in each. The starter kit adds a roll of film; the print-your-own kit is what a printer cannot make."
   },
   {
    "key": "film",
-   "title": "Film and developing",
-   "blurb": "The next roll. Developing means your film comes back as scans, by email."
+   "title": "Film",
+   "blurb": "The next roll. Every roll comes with an envelope for posting it to a lab."
   },
   {
    "key": "parts",
@@ -19,7 +19,7 @@
   {
    "key": "class",
    "title": "For a class",
-   "blurb": "Sets for thirty students, packed flat."
+   "blurb": "A kit and a roll of film for each student, from 10 students, in one box."
   },
   {
    "key": "free",
@@ -27,21 +27,25 @@
    "blurb": "For people who print their own."
   }
  ],
+ "posting": {
+  "us_usd": 5.95,
+  "free_from_usd": 50,
+  "text": "Posting in the US is $5.95 an order, and free on orders of $50 or more. The print-your-own kit posts free."
+ },
  "products": [
   {
    "id": "starter-kit",
    "group": "kits",
    "name": "Starter kit",
-   "for": "Everything for a first roll.",
+   "for": "The camera and your first roll of film.",
    "contents": [
-    "The camera kit: 9 pieces, the pinhole ring and disc, the printed build guide, the card",
-    "1 roll of colour film: ISO 400, 36 pictures",
-    "1 code for developing and scanning that roll"
+    "The camera kit: 9 pieces, the pinhole ring and disc, the printed build guide, an envelope for your finished roll, the card",
+    "1 roll of colour film: ISO 400, 36 pictures"
    ],
    "price_usd": 49,
    "price_text": "$49",
    "basket": true,
-   "note": "",
+   "note": "Developing is not included. Any lab that develops 35 mm colour film can do it.",
    "payment_link": "",
    "guide": "b1",
    "lessons": [
@@ -66,13 +70,14 @@
    "contents": [
     "The 9 pieces: body, back, front plate, shutter, aperture wheel, spool, green winder, frame wheel, lens",
     "For the pinhole experiment: the pinhole ring and a pinhole disc (thin metal, laser-drilled 0.25 mm hole)",
-    "The printed build guide, 16 small pages",
+    "The printed build guide",
+    "A padded envelope for posting your finished roll to a lab",
     "The card"
    ],
-   "price_usd": 29,
-   "price_text": "$29",
+   "price_usd": 35,
+   "price_text": "$35",
    "basket": true,
-   "note": "Takes any 35 mm film.",
+   "note": "Takes any 35 mm film. No film in the bag.",
    "payment_link": "",
    "guide": "b1",
    "lessons": [
@@ -96,12 +101,14 @@
    "for": "People with a 3D printer.",
    "contents": [
     "The lens bag: the lens, the pinhole ring and a pinhole disc",
-    "The printed build guide, 16 small pages"
+    "The printed build guide",
+    "A padded envelope for posting your finished roll to a lab"
    ],
-   "price_usd": 9,
-   "price_text": "$9",
+   "price_usd": 15,
+   "price_text": "$15",
    "basket": true,
-   "note": "You print the other eight pieces from the free files.",
+   "post_included": true,
+   "note": "Posted free in the US. You print the other eight pieces from the free files.",
    "payment_link": "",
    "guide": "b1",
    "lessons": [
@@ -117,52 +124,13 @@
    ]
   },
   {
-   "id": "film-and-developing",
-   "group": "film",
-   "name": "Film and developing",
-   "for": "One more roll, start to finish.",
-   "contents": [
-    "1 roll of colour film: ISO 400, 36 pictures",
-    "1 developing code"
-   ],
-   "price_usd": 24,
-   "price_text": "$24",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "f1",
-   "lessons": [
-    3,
-    8
-   ]
-  },
-  {
-   "id": "three-rolls-three-codes",
-   "group": "film",
-   "name": "Three rolls and three codes",
-   "for": "",
-   "contents": [
-    "3 rolls of colour film: ISO 400, 36 pictures",
-    "3 developing codes"
-   ],
-   "price_usd": 66,
-   "price_text": "$66",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "f1",
-   "lessons": [
-    3,
-    8
-   ]
-  },
-  {
    "id": "film-roll",
    "group": "film",
    "name": "Film, one roll",
    "for": "",
    "contents": [
-    "1 roll of colour film: ISO 400, 36 pictures"
+    "1 roll of colour film: ISO 400, 36 pictures",
+    "A padded envelope for posting it to a lab when it is finished"
    ],
    "price_usd": 10,
    "price_text": "$10",
@@ -175,94 +143,23 @@
    ]
   },
   {
-   "id": "developing-code",
+   "id": "film-three",
    "group": "film",
-   "name": "Developing code",
+   "name": "Film, three rolls",
    "for": "",
    "contents": [
-    "Developing and scanning for one roll",
-    "The scans come back by email"
+    "3 rolls of colour film: ISO 400, 36 pictures",
+    "One padded envelope that holds all three"
    ],
-   "price_usd": 15,
-   "price_text": "$15",
+   "price_usd": 29,
+   "price_text": "$29",
    "basket": true,
    "note": "",
-   "payment_link": "",
-   "guide": "o1",
-   "lessons": [
-    3
-   ]
-  },
-  {
-   "id": "negatives-back",
-   "group": "film",
-   "name": "Negatives back",
-   "for": "",
-   "contents": [
-    "The negatives of one roll posted back to you, if asked for within 30 days"
-   ],
-   "price_usd": 5,
-   "price_text": "$5",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "o2",
-   "lessons": [
-    3
-   ]
-  },
-  {
-   "id": "small-prints",
-   "group": "film",
-   "name": "A set of small prints",
-   "for": "",
-   "contents": [
-    "One 4 x 6 inch print of each of twelve frames"
-   ],
-   "price_usd": 7,
-   "price_text": "$7",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "o2",
-   "lessons": [
-    8
-   ]
-  },
-  {
-   "id": "proof-sheet",
-   "group": "film",
-   "name": "The proof sheet",
-   "for": "",
-   "contents": [
-    "All twelve frames of a proof roll on one 8 x 10 inch print",
-    "Under each frame, the dot and the light you wrote down"
-   ],
-   "price_usd": 9,
-   "price_text": "$9",
-   "basket": true,
-   "note": "",
-   "payment_link": "",
-   "guide": "o2",
-   "lessons": []
-  },
-  {
-   "id": "black-and-white-pack",
-   "group": "film",
-   "name": "Black-and-white pack",
-   "for": "",
-   "contents": [
-    "1 roll of black-and-white film",
-    "1 developing code"
-   ],
-   "price_usd": null,
-   "price_text": "Ask by email",
-   "basket": false,
-   "note": "Labs charge more for black and white.",
    "payment_link": "",
    "guide": "f1",
    "lessons": [
-    3
+    3,
+    8
    ]
   },
   {
@@ -441,15 +338,14 @@
    "name": "Class pack",
    "for": "Schools, clubs, museums.",
    "contents": [
-    "30 camera kits, packed flat in one box",
-    "10 rolls of film",
-    "10 developing codes",
-    "30 printed build guides"
+    "One camera kit for each student, in one box",
+    "One roll of colour film for each student: ISO 400, 36 pictures",
+    "A camera for the teacher, free, with 25 kits or more"
    ],
-   "price_usd": 690,
-   "price_text": "$690 ($23 a student)",
-   "basket": true,
-   "note": "",
+   "price_usd": null,
+   "price_text": "$35 a student, from 10 students",
+   "basket": false,
+   "note": "By card, or by a school's purchase order.",
    "payment_link": "",
    "guide": "b1",
    "lessons": [
@@ -468,52 +364,14 @@
    "id": "class-set-cameras",
    "group": "class",
    "name": "Class set: cameras only",
-   "for": "",
+   "for": "A class that has its own film.",
    "contents": [
-    "30 camera kits",
-    "A teacher sheet"
+    "One camera kit for each student, in one box"
    ],
-   "price_usd": 540,
-   "price_text": "$540 ($18 a student)",
+   "price_usd": null,
+   "price_text": "By quote",
    "basket": false,
-   "note": "By quote.",
-   "payment_link": "",
-   "guide": "b1",
-   "lessons": []
-  },
-  {
-   "id": "class-set-black-and-white",
-   "group": "class",
-   "name": "Class set with black-and-white film",
-   "for": "A school with a darkroom.",
-   "contents": [
-    "30 camera kits",
-    "A teacher sheet",
-    "30 rolls of black-and-white film"
-   ],
-   "price_usd": 780,
-   "price_text": "$780 ($26 a student)",
-   "basket": false,
-   "note": "By quote.",
-   "payment_link": "",
-   "guide": "b1",
-   "lessons": []
-  },
-  {
-   "id": "class-set-colour",
-   "group": "class",
-   "name": "Class set with colour film and developing",
-   "for": "",
-   "contents": [
-    "30 camera kits",
-    "A teacher sheet",
-    "30 rolls of colour film",
-    "30 developing codes"
-   ],
-   "price_usd": 1170,
-   "price_text": "$1,170 ($39 a student)",
-   "basket": false,
-   "note": "By quote.",
+   "note": "",
    "payment_link": "",
    "guide": "b1",
    "lessons": []
@@ -526,7 +384,7 @@
    "contents": [
     "The print files",
     "35 lenses",
-    "The teacher pack",
+    "The lesson plans, slides and teacher views",
     "The school prints the cameras"
    ],
    "price_usd": 149,

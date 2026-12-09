@@ -224,7 +224,7 @@ def build():
     def tag2(sec): xx = M + w + 18; c.setFillColor(SEC[sec]); c.roundRect(xx, H - M - 15, 16 + pdfmetrics.stringWidth(sec, "LSB", 9.5), 15, 7.5, fill=1, stroke=0); c.setFillColor(colors.white); c.setFont("LSB", 9.5); c.drawString(xx + 8, H - M - 11.3, sec)
     spread("FILM OUT", fo[:2])
     tag(c, "FILM OUT", page[0]); xl = M + 10; c.setFillColor(SEC["FILM OUT"]); c.setFont("LSB", 17); c.drawString(xl, H - M - 50, "Get it developed"); fit(c, trim("cassette", 6), xl + w - 110, H - M - 170, 80, 120); y = H - M - 80
-    for n, tx in enumerate(("Keep the finished film out of the light: in its tub, or in a pocket.", "If a developing card came with your kit, follow the card.", "Any photo lab can develop 35 mm colour film.", "Ask for scans. Keep the negatives: they are the originals.")):
+    for n, tx in enumerate(("Keep the finished film out of the light: in its tub, or in a pocket.", "Any photo lab can develop 35 mm colour film.", "By post: use the padded envelope from your kit. " + SITE + "/develop says how.", "Ask for scans. Keep the negatives: they are the originals.")):
         badge(c, xl + 7, y + 3, n + 1, 6.5, 8, SEC["FILM OUT"]); c.setFillColor(INK); c.setFont("LS", 10.5)
         for ln in simpleSplit(tx, "LS", 10.5, w - 130 if n < 3 else w - 30): c.drawString(xl + 20, y, ln); y -= 13
         y -= 9
@@ -305,7 +305,7 @@ def card():
     c.setFillColor(colors.white); c.rect(0, 0, CWd, CHt, fill=1, stroke=0); c.setFillColor(INK); c.setFont("LSB", 13); c.drawString(12, CHt - 22, "Start here"); qr(c, "start", CWd - 78, CHt - 76, 56, fs=6.4); c.setFillColor(INK); c.setFont("LS", 8.5)
     for i, tx in enumerate(("every step as a short film", "the full light chart", "your first picture, with a hole", "how and why it works")): c.setFillColor(SEC["PHOTOS"]); c.circle(15, CHt - 37 - 12 * i, 2, fill=1, stroke=0); c.setFillColor(INK); c.drawString(22, CHt - 40 - 12 * i, tx)
     c.setFillColor(BOX); c.setStrokeColor(BOXL); c.setLineWidth(0.7); c.roundRect(10, 8, CWd - 20, 44, 6, fill=1, stroke=1); c.setStrokeColor(INK); c.setLineWidth(0.8)
-    for k, (hd, sub) in enumerate((("Starter kit", "film inside; developing code:"), ("Camera kit", "add any 35 mm film"))): yy = 36 - 20 * k; c.setFillColor(colors.white); c.rect(17, yy - 1, 8, 8, fill=1, stroke=1); c.setFillColor(INK); c.setFont("LSB", 8); c.drawString(30, yy, hd); c.setFont("LS", 7.5); c.setFillColor(GREY); c.drawString(30 + pdfmetrics.stringWidth(hd, "LSB", 8) + 5, yy, sub)
-    c.setStrokeColor(BOXL); c.setFillColor(colors.white); c.roundRect(170, 30, CWd - 188, 17, 4, fill=1, stroke=1); c.showPage(); c.save()
+    for k, (hd, sub) in enumerate((("Film", "any 35 mm film; the dot chart is for ISO 400"), ("Finished a roll?", SITE + "/develop"))): yy = 36 - 20 * k; c.setFillColor(SEC["PHOTOS"]); c.circle(20, yy + 3, 2.4, fill=1, stroke=0); c.setFillColor(INK); c.setFont("LSB", 8); c.drawString(30, yy, hd); c.setFont("LS", 7.5); c.setFillColor(GREY); c.drawString(30 + pdfmetrics.stringWidth(hd, "LSB", 8) + 5, yy, sub)
+    c.showPage(); c.save()
 if __name__ == "__main__":
     build(); light_chart(); card(); print("booklet written")

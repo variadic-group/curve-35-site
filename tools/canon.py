@@ -78,7 +78,7 @@ def load(fresh=False):
 
 def products_json(C):
     """site/data/products.json, as it has always looked (lesson numbers, not ids; no part lists)."""
-    out = {"note": "Written by tools/canon.py from canon/offers.yaml: edit the canon, not this file. " + C["offers"]["store_note"], "currency": C["offers"]["currency"], "groups": C["offers"]["groups"], "products": []}
+    out = {"note": "Written by tools/canon.py from canon/offers.yaml: edit the canon, not this file. " + C["offers"]["store_note"], "currency": C["offers"]["currency"], "groups": C["offers"]["groups"], "posting": C["offers"].get("posting"), "products": []}
     for p in C["offers"]["products"]:
         q = {k: v for k, v in p.items() if k != "parts"}
         q["lessons"] = [int(L[1:]) for L in p["lessons"]]
